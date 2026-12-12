@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rotolo Workshop</title>
+<meta name="apple-mobile-web-app-title" content="Rotolo">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#f2b33d;font-family:Georgia,"Times New Roman",serif}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;box-sizing:border-box;text-align:center}
+  img{width:min(46vw,46vh);border-radius:22%}
+  a,button{font:inherit;font-size:18px;color:#000;background:#f2b33d;border:0;border-radius:999px;padding:12px 26px;text-decoration:none}
+  p{margin:0;color:#c9c9c9;font:15px/1.6 -apple-system,system-ui,sans-serif;max-width:420px}
+  #setup[hidden]{display:none}
+</style>
+</head>
+<body>
+<img src="icon-512.png" alt="Rotolo Workshop">
+<a id="go" href="https://claude.ai/artifact/FZTkeCUHVvsUEXSdVBJV2u">打開 Rotolo Workshop</a>
+<div id="setup" hidden>
+  <p>第一次用：喺 Chrome 撳「分享」→「加入主畫面」。加完之後撳下面個掣，以後撳台面圖示就會直接入去。</p>
+  <p style="margin-top:14px"><button id="done" type="button">加好咗</button></p>
+</div>
+<script>
+  var URL_ = document.getElementById('go').href, ok = false;
+  try { ok = localStorage.getItem('rotolo-ready') === '1'; } catch (e) {}
+  if (ok) location.replace(URL_);
+  else document.getElementById('setup').hidden = false;
+  document.getElementById('done').onclick = function(){ try { localStorage.setItem('rotolo-ready', '1'); } catch (e) {} location.replace(URL_); };
+</script>
+</body>
+</html>
