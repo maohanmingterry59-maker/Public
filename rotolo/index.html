@@ -26,7 +26,10 @@
   <p style="margin-top:14px"><button id="done" type="button">加好咗</button></p>
 </div>
 <script>
-  var URL_ = document.getElementById('go').href, ok = false;
+  /* iPhone：用 googlechromes:// 叫 Chrome 自己開，避免 claude.ai 嘅連結俾 Claude app 截咗去 */
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  var URL_ = IOS ? 'googlechromes://claude.ai/artifact/FZTkeCUHVvsUEXSdVBJV2u' : document.getElementById('go').href, ok = false;
+  document.getElementById('go').href = URL_;
   try { ok = localStorage.getItem('rotolo-ready') === '1'; } catch (e) {}
   if (ok) location.replace(URL_);
   else document.getElementById('setup').hidden = false;
